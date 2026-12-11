@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email verified — BLINKED OUT</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#100a1c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<main id="main" class="auth"><div class="box" style="text-align:center">
+  <a class="logo" href="./">Blinked Out</a>
+  <h1>You’re verified</h1>
+  <p class="sm">Your email is confirmed and your account is ready.</p>
+  <a class="btn btn-primary" id="trial" href="#" hidden>Start your 7-day trial</a>
+  <a class="btn btn-primary" id="app" href="#">Open the app</a>
+  <a class="btn btn-ghost" href="login.html">Sign in on the website</a>
+  <p class="alt">Don’t have the app yet? <a href="./#download" data-dl-fallback>Download it</a>.</p>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var q = new URLSearchParams(location.search), email = (q.get('email') || '').trim(), co = q.get('checkout') || '';
+  var app = document.getElementById('app');
+  app.href = 'blinkedout://login' + (/^[^@\s]+@[^@\s]+$/.test(email) && email.length <= 254 ? '?email=' + encodeURIComponent(email) : '');
+  if (/^https:\/\/checkout\.stripe\.com\//.test(co)) { var t = document.getElementById('trial'); t.href = co; t.hidden = false; app.className = 'btn btn-ghost'; }
+});
+</script>
+</body>
+</html>
