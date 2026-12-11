@@ -104,3 +104,136 @@ footer.foot nav{display:flex;gap:20px;flex-wrap:wrap}footer.foot a{color:var(--s
  section.s{padding:60px 0}.hero{padding-top:44px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.iris,.pupil,.glint,.glow{opacity:1}.lid{transform:none}}
+
+
+
+
+/* Clean, restrained visual direction */
+
+/* Remove pill-shaped labels */
+.pill,
+.tag {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.dot {
+  display: none;
+}
+
+/* Square off buttons */
+.btn {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-ghost {
+  border-radius: 4px;
+}
+
+/* Remove excessive background effects */
+body::before {
+  background: none;
+}
+
+header.nav {
+  backdrop-filter: none;
+  background: var(--bg);
+}
+
+/* Cleaner feature layout */
+.g3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+
+.card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 26px 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.card:hover {
+  border-color: var(--line);
+  transform: none;
+}
+
+.card .ic {
+  display: none;
+}
+
+/* Simple numbered steps, no boxes */
+.step {
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.step::before {
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--electric);
+  place-items: initial;
+  border-radius: 0;
+  margin-bottom: 12px;
+}
+
+/* Download options without cards */
+.dl {
+  gap: 48px;
+}
+
+.dl .card {
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+}
+
+.dl .card .btn {
+  margin-top: 12px;
+}
+
+/* Remove the big promotional box */
+.band {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 56px 0;
+}
+
+/* Less rounded form container */
+.box {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* Simpler mobile layout */
+@media (max-width: 700px) {
+  .g3 {
+    grid-template-columns: 1fr;
+  }
+
+  .dl {
+    grid-template-columns: 1fr;
+  }
+}
