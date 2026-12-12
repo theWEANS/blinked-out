@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +23,7 @@
       <label for="pw">Password</label>
       <input id="pw" type="password" autocomplete="current-password" required>
       <button type="button" class="pwtoggle" id="tg">Show password</button>
+      <div class="cf-turnstile" id="ts"></div>
       <div class="msg" id="m" role="alert" tabindex="-1"></div>
       <button class="btn btn-primary" id="go" type="submit" data-label="Sign in">Sign in</button>
     </form>
@@ -42,7 +44,14 @@
 </div></main>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var BO = window.BO, $ = BO.$, m = $('#m'), go = $('#go');
+  var BO = window.BO, $ = BO.$, m = $('#m'), go = $('#go'), tokenVal = '', wid = null;
+  $('#ts').dataset.sitekey = BO.TURNSTILE_SITE_KEY;
+  function render() {
+    if (window.turnstile && wid === null) wid = turnstile.render('#ts', { sitekey: BO.TURNSTILE_SITE_KEY, theme: 'dark',
+      callback: function (t) { tokenVal = t; }, 'expired-callback': function () { tokenVal = ''; }, 'error-callback': function () { tokenVal = ''; } });
+    else if (wid === null) setTimeout(render, 300);
+  }
+  render();
   if (location.hash === '#reset') { $('#login-view').hidden = true; $('#forgot-view').hidden = false; }
   $('#tg').addEventListener('click', function () {
     var p = $('#pw'), s = p.type === 'password'; p.type = s ? 'text' : 'password'; this.textContent = s ? 'Hide password' : 'Show password';
@@ -53,12 +62,14 @@ document.addEventListener('DOMContentLoaded', function () {
     e.preventDefault();
     var email = $('#email').value.trim(), pw = $('#pw').value;
     if (!email || !pw) { BO.show(m, 'err', 'Enter your email and password.'); return; }
+    if (!tokenVal) { BO.show(m, 'err', 'Please complete the verification check.'); return; }
     m.className = 'msg'; BO.busy(go, true, 'Signing in…');
-    BO.api('POST', '/login', { email: email, password: pw }).then(function (r) {
+    BO.api('POST', '/login', { email: email, password: pw, turnstile_token: tokenVal }).then(function (r) {
       BO.busy(go, false, 'x');
       if (r.ok && r.data.token) { BO.tokenSet(r.data.token); try { sessionStorage.setItem('bo_email', email); } catch (x) {} location.href = 'account.html'; return; }
-      if (r.status === 401) { BO.show(m, 'err', 'Invalid email or password. If you just registered, open the verification link we emailed you first.'); return; }
-      BO.show(m, 'err', BO.err(r, 'Could not sign in.'));
+      if (r.status === 401) { BO.show(m, 'err', 'Invalid email or password. If you just registered, open the verification link we emailed you first.'); }
+      else { BO.show(m, 'err', BO.err(r, 'Could not sign in.')); }
+      if (window.turnstile) { turnstile.reset(wid); tokenVal = ''; }
     });
   });
   $('#ff').addEventListener('submit', function (e) {

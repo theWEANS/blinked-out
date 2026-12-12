@@ -1,7 +1,7 @@
 /* Blinked Out site config + shared helpers. Change API/DOWNLOAD values here only. */
 window.BO = {
-  API: 'https://api.notacog.studio',            // shared account backend (same one the apps use)
-  TURNSTILE_SITE_KEY: '0x4AAAAAADTJq9dRBKuTx7H-',
+  API: 'https://api.iron-landing.com',            // shared account backend (same one the apps use)
+  TURNSTILE_SITE_KEY: '0x4AAAAAAGsKVfLV0fXk1_ZK',
   DOWNLOAD_WINDOWS: 'https://github.com/theWEANS/blinked-out/releases/latest/download/BlinkedOut-Setup.exe',
   DOWNLOAD_ANDROID: ''                          // set when the Android build is published
 };
